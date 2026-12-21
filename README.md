@@ -42,7 +42,21 @@ hardcoded per repo:
   `dependabot-major` label (created idempotently) and a one-time "left for an
   agent to review" comment instead of being armed. Setting this `true` arms
   majors too (still labelled) but is a separate decision from adopting this
-  workflow at all — no caller in this fleet sets it.
+  workflow at all. Only `needle-protocol` and `soma` set it; every other
+  caller has no `arm-majors` line. Turning it on elsewhere loosens a merge gate: it
+  needs the owner's decision, like any gate change.
+
+Auto-merge only fires once the caller's required checks are green, so a
+caller should require one aggregate check (for example a `CI passed` job that
+`needs:` every CI job), not the individual jobs: a required check from a
+path-filtered workflow that does not run for this PR never reports, so the PR
+waits forever.
+
+Repo-specific holds and traps live in the caller repo's docs, not here
+(needle-simulator: `docs/deploy/releasing.md`, which covers the
+`@cornerstonejs/*` hold and `cargo deny` turning red on a new RustSec advisory
+with no code change). A new repo with Dependabot adds the thin caller below;
+it never copies this workflow.
 
 A grouped PR (`.github/dependabot.yml` `groups:`) is judged by
 `update-type` alone, which `fetch-metadata` documents as the worst case across
