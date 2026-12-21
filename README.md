@@ -65,7 +65,7 @@ permissions:
 jobs:
   dependabot-automerge:
     if: github.actor == 'dependabot[bot]'
-    uses: Lin214ia/workflows/.github/workflows/dependabot-automerge.yml@<full commit sha> # v1.0.0
+    uses: AyakaRadiology/workflows/.github/workflows/dependabot-automerge.yml@<full commit sha> # v1.0.0
     with:
       runs-on: '["self-hosted","Linux","X64"]'
       hold-patterns: '@cornerstonejs/*'
@@ -146,7 +146,7 @@ permissions:
 
 jobs:
   evidence:
-    uses: Lin214ia/workflows/.github/workflows/pr-evidence.yml@<full commit sha> # v1.0.0
+    uses: AyakaRadiology/workflows/.github/workflows/pr-evidence.yml@<full commit sha> # v1.0.0
     with:
       runs-on: '["self-hosted","Linux","X64"]'
 ```
@@ -163,7 +163,7 @@ refs and `docker://` images pinned by `@sha256:` digest are exempt. Errors list
 `file:line`. Add it to an existing always-on lint job (after checkout):
 
 ```yaml
-- uses: Lin214ia/workflows/.github/actions/check-pins@<full commit sha> # v1.1.0
+- uses: AyakaRadiology/workflows/.github/actions/check-pins@<full commit sha> # v1.1.0
 ```
 
 ## Releases: callers pin a SHA
@@ -171,7 +171,7 @@ refs and `docker://` images pinned by `@sha256:` digest are exempt. Errors list
 Direction (Harry, chat 2026-10-07): consumers pin a release, not `@main`.
 
 ```yaml
-uses: Lin214ia/workflows/.github/workflows/<file>@<full commit sha> # v1.2.3
+uses: AyakaRadiology/workflows/.github/workflows/<file>@<full commit sha> # v1.2.3
 ```
 
 Always the full 40-character commit SHA of a release tag, with the version in
@@ -195,7 +195,7 @@ memory) moves them and why a breaking change must be a major release.
 **The trade-off of any shared workflow is real:** a bad release breaks every
 caller that bumps to it. What makes that affordable:
 
-- One owner (`Lin214ia`) writes here, and `main` is protected — changes arrive
+- One owner (the `AyakaRadiology` organisation; copied from `Lin214ia/workflows` on 2026-12-21) writes here, and `main` is protected — changes arrive
   through a PR.
 - [`ci.yml`](.github/workflows/ci.yml) runs `actionlint` (pinned release,
   checksum-verified) with `shellcheck`, plus tests that extract each job's
