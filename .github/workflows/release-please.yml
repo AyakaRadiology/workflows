@@ -6,7 +6,7 @@
 # deliberate act.
 #
 # Consumers pin by full commit SHA with the version in a trailing comment
-#   uses: Lin214ia/workflows/.github/workflows/<file>@<sha> # v1.2.3
+#   uses: AyakaRadiology/workflows/.github/workflows/<file>@<sha> # v1.2.3
 # and Dependabot (github-actions ecosystem) proposes the next release. The
 # moving major tag `v1` is the convenience pointer for people who accept a
 # floating ref; it is advanced here after every v1.x.y release.
