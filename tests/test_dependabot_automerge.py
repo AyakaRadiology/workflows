@@ -489,7 +489,7 @@ class TestWorkflowShape(unittest.TestCase):
 
     def test_runs_on_has_a_default(self):
         """This input has a default: some callers
-        (Lin214ia/*) have no self-hosted runner group, and this job does no
+        in other owners have no self-hosted runner group, and this job does no
         checkout or build, so hosted minutes for it are cheap."""
         text = _WORKFLOW.read_text()
         block = text.split("      runs-on:", 1)[1].split("      hold-patterns:", 1)[0]

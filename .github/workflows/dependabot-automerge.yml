@@ -187,7 +187,7 @@ jobs:
       # (newlines flattened to spaces by shell word-splitting, or written as a
       # literal backslash-n). create-github-app-token then dies in OpenSSL with
       # an opaque `DECODER routines::unsupported` that names neither the secret
-      # nor the cause (Lin214ia/soma, 2026-10-16). Reflow the key into canonical
+      # nor the cause (seen in a caller, 2026-10-16). Reflow the key into canonical
       # PEM here, and when it still cannot be a key, fail with a message that
       # says which shape was received. Nothing secret is ever printed: only the
       # armour label, the body length and pass/fail facts.

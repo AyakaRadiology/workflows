@@ -1,12 +1,12 @@
 # workflows
 
-Reusable GitHub Actions workflows shared by repositories in two owners:
-[`Lin214ia`](https://github.com/Lin214ia) (personal) and
-[`AyakaRadiology`](https://github.com/AyakaRadiology) (organisation).
+Reusable GitHub Actions workflows of the
+[`AyakaRadiology`](https://github.com/AyakaRadiology) organisation, also usable by
+repositories of other owners.
 
 **This repository is public on purpose.** A private reusable workflow can only
-be called from inside its own owner, and these are called from both — so public
-is the only shape that works. Nothing here is secret: no tokens, no runner
+be called from inside its own owner, and these are meant to be callable from
+outside it — so public is the only shape that works. Nothing here is secret: no tokens, no runner
 addresses, no product code. Every workflow uses the caller's built-in
 `GITHUB_TOKEN` and `gh`, checks out nothing, and runs no third-party action
 (`dependabot-automerge.yml` additionally mints a GitHub App token with GitHub's
@@ -42,7 +42,7 @@ hardcoded per repo:
   `dependabot-major` label (created idempotently) and a one-time "left for an
   agent to review" comment instead of being armed. Setting this `true` arms
   majors too (still labelled) but is a separate decision from adopting this
-  workflow at all. Only `needle-protocol` and `soma` set it; every other
+  workflow at all. In this organisation only `needle-protocol` sets it; every other
   caller has no `arm-majors` line. Turning it on elsewhere loosens a merge gate: it
   needs the owner's decision, like any gate change.
 
@@ -92,7 +92,7 @@ jobs:
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `runs-on` | string | no | `'"ubuntu-latest"'` | Runner label(s) as a JSON string, and it **defaults** to hosted `ubuntu-latest`, deliberately: this job does no checkout or build, and some caller repos (`Lin214ia/*`) have no self-hosted runner group at all. A caller with its own group should still pass it explicitly. |
+| `runs-on` | string | no | `'"ubuntu-latest"'` | Runner label(s) as a JSON string, and it **defaults** to hosted `ubuntu-latest`, deliberately: this job does no checkout or build, and some callers in other owners have no self-hosted runner group at all. A caller with its own group should still pass it explicitly. |
 | `hold-patterns` | string | no | `''` | Comma-separated dependency-name globs, matched with bash `case`. |
 | `arm-majors` | boolean | no | `false` | Do not set `true` without an explicit owner decision — it is a separate policy change from rolling this workflow out. |
 
@@ -209,7 +209,7 @@ memory) moves them and why a breaking change must be a major release.
 **The trade-off of any shared workflow is real:** a bad release breaks every
 caller that bumps to it. What makes that affordable:
 
-- One owner (the `AyakaRadiology` organisation; copied from `Lin214ia/workflows` on 2026-12-21) writes here, and `main` is protected — changes arrive
+- One owner (the `AyakaRadiology` organisation, since 2026-12-21) writes here, and `main` is protected — changes arrive
   through a PR.
 - [`ci.yml`](.github/workflows/ci.yml) runs `actionlint` (pinned release,
   checksum-verified) with `shellcheck`, plus tests that extract each job's
